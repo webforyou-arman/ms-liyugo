@@ -69,12 +69,17 @@ export function WarehouseCard({ compact = false }: WarehouseCardProps) {
         <p className="font-medium">{BRAND.warehouse.street}</p>
         <p>{BRAND.warehouse.district}</p>
         <p>{BRAND.warehouse.city}</p>
+        <p className="mt-1.5 text-xs font-semibold text-amber-800">
+          {BRAND.warehouse.note}
+        </p>
       </div>
 
-      <p className="mt-4 flex items-center gap-2 text-xs text-cocoa-muted">
-        <PackageCheck className="h-4 w-4 shrink-0 text-pink" />
-        Pastikan mencantumkan <strong className="text-cocoa">Up: Ms.Liyu</strong> dan kirimkan
-        nomor resi lokal ke WhatsApp setelah paket dikirim.
+      <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-cocoa-muted">
+        <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-pink" />
+        <span>
+          Pastikan mencantumkan <strong className="text-cocoa">{BRAND.warehouse.recipient}</strong>{' '}
+          dan kirimkan nomor resi lokal ke WhatsApp setelah paket dikirim.
+        </span>
       </p>
     </div>
   );

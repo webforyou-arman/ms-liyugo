@@ -179,7 +179,7 @@ export function ContactPage() {
               <ol className="mt-4 space-y-2.5 text-sm text-cocoa-muted">
                 <li>
                   1. Salin alamat warehouse di atas dan pastikan tertulis{' '}
-                  <strong className="text-cocoa">Up: Ms.Liyu</strong>.
+                  <strong className="text-cocoa">Up: Ms.Liyu (nama kakak)</strong>.
                 </li>
                 <li>
                   2. Cantumkan nama pemesan di catatan/label paket agar mudah dicocokkan.

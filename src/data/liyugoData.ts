@@ -8,13 +8,14 @@ export const BRAND = {
   whatsappNumber: '6285776616162',
   whatsappDisplay: '0857-7661-6162',
   warehouse: {
-    recipient: 'Up: Ms.Liyu',
+    recipient: 'Up: Ms.Liyu (nama kakak)',
     street: 'Jalan Jati 1 RT002 / 012 No.40A',
     district: 'Kel. Cengkareng Timur, Kec. Cengkareng',
     city: 'Jakarta Barat 11730',
+    note: '(Samping Masjid Almaarij / rumah KETUA RT002)',
     country: 'Indonesia',
     fullText:
-      'Up: Ms.Liyu\nJalan Jati 1 RT002 / 012 No.40A\nKel. Cengkareng Timur, Kec. Cengkareng\nJakarta Barat 11730',
+      'Up: Ms.Liyu (nama kakak)\nJalan Jati 1 RT002 / 012 No.40A\nKel. Cengkareng Timur, Kec. Cengkareng\nJakarta Barat 11730\n(Samping Masjid Almaarij / rumah KETUA RT002)',
   },
 } as const;
 
@@ -55,7 +56,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'repacking',
     title: 'Repacking Aman',
     description:
-      'Paket dicek, dirapikan, dan dikemas ulang agar lebih aman serta hemat volume ongkos kirim.',
+      'Paket dicek, dirapikan, dan dikemas ulang agar aman & hemat ongkir. Mulai Rp 1.000–Rp 5.000 (Japan Rp 30.000).',
     iconName: 'package',
   },
   {
@@ -267,11 +268,11 @@ export const RATE_CARDS: RateCard[] = [
     id: 'warehouse-repack',
     title: 'Warehouse Jakarta & Repacking',
     subtitle: 'Drop paket sendiri ke alamat Jakarta Barat',
-    priceLabel: 'Tanya Estimasi',
+    priceLabel: 'Mulai Rp 1.000',
     details: [
-      'Alamat penerimaan jelas di Cengkareng, Jakarta Barat',
-      'Penggabungan beberapa paket jadi 1 box hemat ongkir',
-      'Pengecekan fisik & pengemasan aman sebelum kirim',
+      'Biaya repacking mulai dari Rp 1.000 – Rp 5.000',
+      'Khusus tujuan Japan: biaya repacking Rp 30.000',
+      'Penggabungan beberapa paket jadi 1 box & pengecekan fisik sebelum kirim',
     ],
     waPrompt: 'Halo Ms.LiyuGo! Saya mau tanya info drop paket ke Warehouse Jakarta & repacking.',
   },

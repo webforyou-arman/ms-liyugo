@@ -73,6 +73,9 @@ export function Footer() {
                 <p>{BRAND.warehouse.street}</p>
                 <p>{BRAND.warehouse.district}</p>
                 <p>{BRAND.warehouse.city}</p>
+                <p className="pt-1 text-xs font-medium text-amber-800">
+                  {BRAND.warehouse.note}
+                </p>
               </div>
             </div>
           </div>
