@@ -84,7 +84,7 @@ export const CATEGORIES: CategoryItem[] = [
     englishLabel: 'Perfume',
     description:
       'Berbagai brand parfum lokal Indonesia yang sedang hits maupun fragrance pilihan sesuai request.',
-    examples: ['HMNS', 'Mykonos', 'Saff & Co.', 'Alchemist'],
+    examples: ['HMNS', 'Mykonos', 'Saff & Co.', 'Alchemist', 'Velixir'],
     badgeColor: 'pink',
   },
   {
@@ -92,8 +92,8 @@ export const CATEGORIES: CategoryItem[] = [
     name: 'Fashion & Aksesoris',
     englishLabel: 'Fashion',
     description:
-      'Baju muslim, batik modern, tas lokal, hijab, sepatu, hingga item fashion dari brand favoritmu.',
-    examples: ['Buttonscarves', 'Kami.', 'Erigo', 'Tas & Sepatu Lokal'],
+      'Baju muslim, batik modern, kebaya, pashmina, tas lokal, hingga item fashion dari brand favoritmu.',
+    examples: ['Buttonscarves', 'Kami.', 'Erigo', 'Kebaya', 'Pashmina', 'Tas & Sepatu Lokal'],
     badgeColor: 'yellow',
   },
   {

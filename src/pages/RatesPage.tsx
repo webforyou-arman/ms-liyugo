@@ -14,6 +14,7 @@ import {
   FAQS,
   RATE_CARDS,
 } from '@/data/liyugoData';
+import { QrisCard } from '@/components/QrisCard';
 
 export function RatesPage() {
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQS[0].id);
@@ -171,6 +172,9 @@ export function RatesPage() {
             ))}
           </div>
         </section>
+
+        {/* Metode Pembayaran QRIS */}
+        <QrisCard />
 
         {/* FAQ */}
         <section className="mx-auto max-w-3xl">
