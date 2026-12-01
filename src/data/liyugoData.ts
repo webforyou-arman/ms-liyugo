@@ -12,10 +12,10 @@ export const BRAND = {
     street: 'Jalan Jati 1 RT002 / 012 No.40A',
     district: 'Kel. Cengkareng Timur, Kec. Cengkareng',
     city: 'Jakarta Barat 11730',
-    note: '(Samping Masjid Almaarij / rumah KETUA RT002)',
+    note: '(Samping Masjid Almaarij / samping rumah KETUA RT002)',
     country: 'Indonesia',
     fullText:
-      'Up: Ms.Liyu (nama kakak)\nJalan Jati 1 RT002 / 012 No.40A\nKel. Cengkareng Timur, Kec. Cengkareng\nJakarta Barat 11730\n(Samping Masjid Almaarij / rumah KETUA RT002)',
+      'Up: Ms.Liyu (nama kakak)\nJalan Jati 1 RT002 / 012 No.40A\nKel. Cengkareng Timur, Kec. Cengkareng\nJakarta Barat 11730\n(Samping Masjid Almaarij / samping rumah KETUA RT002)',
   },
 } as const;
 
