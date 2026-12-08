@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Check, Copy, MapPin, PackageCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, Copy, MapPin, PackageCheck } from 'lucide-react';
 import { BRAND } from '@/data/liyugoData';
 
 interface WarehouseCardProps {
@@ -81,6 +82,18 @@ export function WarehouseCard({ compact = false }: WarehouseCardProps) {
           dan kirimkan nomor resi lokal ke WhatsApp setelah paket dikirim.
         </span>
       </p>
+
+      {!compact && (
+        <div className="mt-4 border-t border-pink-border/50 pt-3.5">
+          <Link
+            to="/contact#panduan-alamat"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-pink hover:underline"
+          >
+            Lihat panduan setting alamat di Shopee / TikTok / Tokopedia
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

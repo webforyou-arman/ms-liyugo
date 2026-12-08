@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { MessageCircle, Package, Send, Sparkles } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/liyugoData';
 import { WarehouseCard } from '@/components/WarehouseCard';
+import { MarketplaceAddressGuide } from '@/components/MarketplaceAddressGuide';
 
 const SERVICE_OPTIONS = [
   'Jastip Produk Indonesia',
@@ -192,6 +193,9 @@ export function ContactPage() {
             </div>
           </div>
         </div>
+
+        {/* Panduan Setting Alamat Shopee / TikTok / Tokopedia */}
+        <MarketplaceAddressGuide />
       </div>
     </div>
   );
