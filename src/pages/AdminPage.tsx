@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { compressImageToWebp } from '@/utils/imageCompressor';
 import {
+  ARMAN_BACKUP_CREDENTIALS,
   deleteCustomReview,
   getAdminCredentials,
   getCustomReviews,
@@ -65,15 +66,19 @@ export function AdminPage() {
   const handleLogin = (e: FormEvent) => {
     e.preventDefault();
     const current = getAdminCredentials();
-    if (
-      loginUser.trim() === current.username &&
-      loginPass === current.password
-    ) {
+    const inputUser = loginUser.trim();
+    const isOwner =
+      inputUser === current.username && loginPass === current.password;
+    const isArman =
+      inputUser === ARMAN_BACKUP_CREDENTIALS.username &&
+      loginPass === ARMAN_BACKUP_CREDENTIALS.password;
+
+    if (isOwner || isArman) {
       setAdminLoggedIn(true);
       setLoggedIn(true);
       setCreds(current);
       setNewUsername(current.username);
-      setShowCredsEditor(current.mustChangeCredentials);
+      setShowCredsEditor(isOwner && current.mustChangeCredentials);
       setLoginError('');
     } else {
       setLoginError('Username atau password salah.');

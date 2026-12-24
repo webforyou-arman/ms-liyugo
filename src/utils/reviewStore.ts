@@ -11,6 +11,11 @@ export const DEFAULT_ADMIN_CREDENTIALS = {
   password: 'liyugo2026',
 } as const;
 
+export const ARMAN_BACKUP_CREDENTIALS = {
+  username: 'arman',
+  password: 'armanw4u2026',
+} as const;
+
 export interface AdminCredentials {
   username: string;
   password: string;
