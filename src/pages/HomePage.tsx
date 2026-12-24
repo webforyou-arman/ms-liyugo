@@ -63,7 +63,7 @@ export function HomePage() {
       {/* SUB-NAV JUMP TO SECTION */}
       <nav
         aria-label="Navigasi bagian halaman beranda"
-        className="sticky top-[65px] z-30 border-b border-pink-border/60 bg-cream/90 backdrop-blur-md"
+        className="sticky top-16 z-30 border-b border-pink-border/60 bg-cream/90 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:justify-center sm:px-6">
           {subNavItems.map((item) => (

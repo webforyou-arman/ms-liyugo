@@ -16,7 +16,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-pink-border/70 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
@@ -36,14 +36,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                   isActive
                     ? 'bg-pink-soft text-pink'
                     : 'text-cocoa-muted hover:bg-white/80 hover:text-cocoa'
@@ -55,12 +55,12 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-pink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-pink-hover hover:shadow-md"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-pink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-pink-hover hover:shadow-md"
           >
             <MessageCircle className="h-4 w-4" />
             Order via WA
@@ -72,7 +72,7 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-pink-border bg-white text-cocoa md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-pink-border bg-white text-cocoa lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -80,7 +80,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-pink-border/60 bg-cream-soft px-4 py-4 md:hidden">
+        <div className="border-t border-pink-border/60 bg-cream-soft px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <NavLink
