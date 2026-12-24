@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://ms-liyugo.vercel.app';
+const SITE_URL = 'https://ms-liyugo.w4u.web.id';
 
 export interface PageMetaOptions {
   title: string;
