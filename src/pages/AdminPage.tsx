@@ -22,12 +22,19 @@ import {
   updateAdminCredentials,
 } from '@/utils/reviewStore';
 import type { TestimonialItem } from '@/data/testimonialsData';
+import { usePageMeta } from '@/utils/usePageMeta';
 
 function formatKb(bytes: number): string {
   return `${(bytes / 1024).toFixed(1)} KB`;
 }
 
 export function AdminPage() {
+  usePageMeta({
+    title: 'Admin Panel — Ms.LiyuGo',
+    description: 'Halaman admin internal Ms.LiyuGo.',
+    path: '/admin',
+    noIndex: true,
+  });
   const [loggedIn, setLoggedIn] = useState<boolean>(() => isAdminLoggedIn());
   const [creds, setCreds] = useState(() => getAdminCredentials());
 

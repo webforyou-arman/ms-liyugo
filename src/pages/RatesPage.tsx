@@ -15,8 +15,15 @@ import {
   RATE_CARDS,
 } from '@/data/liyugoData';
 import { QrisCard } from '@/components/QrisCard';
+import { usePageMeta } from '@/utils/usePageMeta';
 
 export function RatesPage() {
+  usePageMeta({
+    title: 'Kategori Produk, Biaya Repacking & Pembayaran QRIS — Ms.LiyuGo',
+    description:
+      'Cek kategori jastip produk Indonesia (parfum HMNS, Mykonos, Velixir, kebaya, pashmina, skincare, snack), biaya repacking Jakarta mulai Rp 1.000, serta pembayaran QRIS resmi Ms.LiyuGo.',
+    path: '/rates',
+  });
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQS[0].id);
 
   return (

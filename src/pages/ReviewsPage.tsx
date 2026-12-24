@@ -4,6 +4,7 @@ import { ArrowUpDown, Heart, Maximize2, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '@/data/liyugoData';
 import { getAllReviews, type ReviewSortOrder } from '@/utils/reviewStore';
 import { ReviewLightbox } from '@/components/ReviewLightbox';
+import { usePageMeta } from '@/utils/usePageMeta';
 
 const SORT_OPTIONS: { value: ReviewSortOrder; label: string }[] = [
   { value: 'newest', label: 'Terbaru' },
@@ -12,6 +13,12 @@ const SORT_OPTIONS: { value: ReviewSortOrder; label: string }[] = [
 ];
 
 export function ReviewsPage() {
+  usePageMeta({
+    title: 'Testimoni & Bukti Pengiriman Jastip Indonesia — Ms.LiyuGo',
+    description:
+      'Lihat galeri bukti pengiriman paket dan testimoni asli pelanggan jastip Ms.LiyuGo dari Malaysia, Singapura, dan berbagai negara lainnya.',
+    path: '/reviews',
+  });
   const [sortOrder, setSortOrder] = useState<ReviewSortOrder>('newest');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 

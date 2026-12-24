@@ -3,6 +3,7 @@ import { MessageCircle, Package, Send, Sparkles } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/liyugoData';
 import { WarehouseCard } from '@/components/WarehouseCard';
 import { MarketplaceAddressGuide } from '@/components/MarketplaceAddressGuide';
+import { usePageMeta } from '@/utils/usePageMeta';
 
 const SERVICE_OPTIONS = [
   'Jastip Produk Indonesia',
@@ -20,6 +21,12 @@ const CATEGORY_OPTIONS = [
 ];
 
 export function ContactPage() {
+  usePageMeta({
+    title: 'Order Jastip, Alamat Warehouse Jakarta & Panduan Shopee — Ms.LiyuGo',
+    description:
+      'Kirim request jastip via WhatsApp, salin alamat drop paket Warehouse Jakarta Barat Ms.LiyuGo, dan lihat panduan setting alamat di Shopee, TikTok Shop, & Tokopedia.',
+    path: '/contact',
+  });
   const [name, setName] = useState('');
   const [destination, setDestination] = useState('Singapore');
   const [serviceType, setServiceType] = useState(SERVICE_OPTIONS[0]);

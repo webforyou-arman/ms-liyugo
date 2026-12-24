@@ -26,6 +26,7 @@ import {
 } from '@/data/liyugoData';
 import { WarehouseCard } from '@/components/WarehouseCard';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
+import { usePageMeta } from '@/utils/usePageMeta';
 
 function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
   const cls = 'h-6 w-6';
@@ -44,6 +45,12 @@ function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
 }
 
 export function HomePage() {
+  usePageMeta({
+    title: 'Ms.LiyuGo — Jastip Produk Indonesia, Checkout Marketplace & Warehouse Jakarta',
+    description:
+      'Ms.LiyuGo adalah layanan jastip produk Indonesia, jasa checkout Shopee, Tokopedia & TikTok Shop, warehouse Jakarta Barat, repacking aman, dan pengiriman ke Singapura, Malaysia, serta seluruh dunia.',
+    path: '/',
+  });
   const [activeFlow, setActiveFlow] = useState<'order' | 'shipping'>('order');
   const heroWaUrl = buildWhatsAppUrl(
     'Halo Ms.LiyuGo! Saya mau tanya & titip belanja produk dari Indonesia.'
