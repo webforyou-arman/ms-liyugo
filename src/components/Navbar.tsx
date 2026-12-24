@@ -5,6 +5,7 @@ import { BRAND, buildWhatsAppUrl } from '@/data/liyugoData';
 
 const navLinks = [
   { to: '/', label: 'Beranda' },
+  { to: '/reviews', label: 'Review' },
   { to: '/rates', label: 'Kategori & Biaya' },
   { to: '/contact', label: 'Kontak & Warehouse' },
 ];

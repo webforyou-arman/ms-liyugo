@@ -38,13 +38,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/reviews" className="transition-colors hover:text-pink">
+                  Galeri Review Pelanggan
+                </Link>
+              </li>
+              <li>
                 <Link to="/rates" className="transition-colors hover:text-pink">
-                  Kategori Produk & Skema Biaya
+                  Kategori Produk &amp; Skema Biaya
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="transition-colors hover:text-pink">
-                  Form Order & Alamat Warehouse
+                  Form Order &amp; Alamat Warehouse
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin" className="transition-colors hover:text-pink">
+                  Admin Upload Review
                 </Link>
               </li>
               <li>

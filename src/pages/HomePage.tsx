@@ -49,8 +49,35 @@ export function HomePage() {
     'Halo Ms.LiyuGo! Saya mau tanya & titip belanja produk dari Indonesia.'
   );
 
+  const subNavItems = [
+    { href: '#layanan', label: 'Layanan' },
+    { href: '#tentang', label: 'Tentang' },
+    { href: '#cara-order', label: 'Cara Order' },
+    { href: '#pengiriman', label: 'Pengiriman' },
+    { href: '#testimoni', label: 'Testimoni' },
+    { href: '#warehouse', label: 'Warehouse' },
+  ];
+
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-clip">
+      {/* SUB-NAV JUMP TO SECTION */}
+      <nav
+        aria-label="Navigasi bagian halaman beranda"
+        className="sticky top-[65px] z-30 border-b border-pink-border/60 bg-cream/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:justify-center sm:px-6">
+          {subNavItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="shrink-0 rounded-full border border-pink-border/70 bg-white px-3.5 py-1 text-xs font-semibold text-cocoa-muted transition-colors hover:border-pink hover:bg-pink-soft hover:text-pink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       {/* 1. HERO SECTION */}
       <section className="relative bg-cream pt-10 pb-16 sm:pt-14 sm:pb-24">
         {/* Soft Pastel Background Blobs */}
@@ -160,7 +187,7 @@ export function HomePage() {
       </section>
 
       {/* 2. OUR SERVICES */}
-      <section className="bg-white/70 py-16 sm:py-20">
+      <section id="layanan" className="scroll-mt-32 bg-white/70 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-soft px-4 py-1 text-xs font-bold tracking-wide text-pink uppercase">
@@ -201,7 +228,7 @@ export function HomePage() {
       </section>
 
       {/* 3. ABOUT & TARGET PELANGGAN */}
-      <section className="py-16 sm:py-20">
+      <section id="tentang" className="scroll-mt-32 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-6">
             <span className="inline-block rounded-full bg-yellow-soft px-4 py-1 text-xs font-bold text-amber-800">
@@ -266,7 +293,7 @@ export function HomePage() {
       </section>
 
       {/* 4. HOW TO ORDER & SHIPPING FLOW */}
-      <section className="bg-white/70 py-16 sm:py-20">
+      <section id="cara-order" className="scroll-mt-32 bg-white/70 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-soft px-4 py-1 text-xs font-bold tracking-wide text-pink uppercase">
@@ -350,7 +377,7 @@ export function HomePage() {
       </section>
 
       {/* 5. SHIPPING INFORMATION */}
-      <section className="py-16 sm:py-20">
+      <section id="pengiriman" className="scroll-mt-32 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-[2rem] border border-pink-border bg-pink-soft/60 p-6 sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -399,7 +426,7 @@ export function HomePage() {
       <TestimonialsSection />
 
       {/* 7. WAREHOUSE & CLOSING CTA */}
-      <section className="py-14 sm:py-20">
+      <section id="warehouse" className="scroll-mt-32 py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <WarehouseCard />

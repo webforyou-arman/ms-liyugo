@@ -6,6 +6,8 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { HomePage } from '@/pages/HomePage';
 import { RatesPage } from '@/pages/RatesPage';
 import { ContactPage } from '@/pages/ContactPage';
+import { ReviewsPage } from '@/pages/ReviewsPage';
+import { AdminPage } from '@/pages/AdminPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -31,8 +33,10 @@ export function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="/rates" element={<RatesPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

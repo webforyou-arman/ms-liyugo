@@ -1,35 +1,17 @@
-import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Heart, Maximize2, X } from 'lucide-react';
-import { TESTIMONIALS } from '@/data/testimonialsData';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Heart, Maximize2 } from 'lucide-react';
+import { getAllReviews } from '@/utils/reviewStore';
+import { ReviewLightbox } from '@/components/ReviewLightbox';
 
 export function TestimonialsSection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedIndex(null);
-      if (e.key === 'ArrowRight') {
-        setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % TESTIMONIALS.length
-        );
-      }
-      if (e.key === 'ArrowLeft') {
-        setSelectedIndex((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-        );
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedIndex]);
-
-  const activeItem = selectedIndex !== null ? TESTIMONIALS[selectedIndex] : null;
+  const allReviews = useMemo(() => getAllReviews('newest'), []);
+  const latestReviews = useMemo(() => allReviews.slice(0, 8), [allReviews]);
 
   return (
-    <section className="bg-white/70 py-14 sm:py-20">
+    <section id="testimoni" className="scroll-mt-32 bg-white/70 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-soft px-4 py-1 text-xs font-bold tracking-wide text-pink uppercase">
@@ -38,7 +20,7 @@ export function TestimonialsSection() {
             <Heart className="h-3 w-3 fill-pink" />
           </span>
           <h2 className="font-display mt-3 text-2xl font-bold text-cocoa sm:text-4xl">
-            Bukti Pengiriman & Testimoni Asli
+            8 Bukti Pengiriman &amp; Testimoni Terbaru
           </h2>
           <p className="mt-2 text-sm text-cocoa-muted sm:text-base">
             Geser atau ketuk foto untuk membaca chat kepuasan pelanggan Ms.LiyuGo.
@@ -47,7 +29,7 @@ export function TestimonialsSection() {
 
         {/* Mobile-first horizontal snap carousel, 4-col grid on lg+ */}
         <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0">
-          {TESTIMONIALS.map((item, idx) => (
+          {latestReviews.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -82,75 +64,23 @@ export function TestimonialsSection() {
             </button>
           ))}
         </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            to="/reviews"
+            className="inline-flex items-center gap-2 rounded-full border border-pink-border bg-white px-6 py-3 text-sm font-bold text-pink shadow-xs transition-all hover:-translate-y-0.5 hover:bg-pink hover:text-white"
+          >
+            Lihat Semua Review ({allReviews.length})
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeItem && selectedIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-cocoa/80 p-4 backdrop-blur-xs"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-pink-border bg-white shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-pink-border/60 px-4 py-3">
-              <div>
-                <p className="font-display text-sm font-bold text-cocoa">
-                  {activeItem.customer}
-                </p>
-                <p className="text-[11px] font-medium text-pink">{activeItem.tag}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                aria-label="Tutup preview"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-cream text-cocoa hover:bg-pink-soft hover:text-pink"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="relative flex-1 overflow-y-auto bg-cream-soft p-2">
-              <img
-                src={activeItem.image}
-                alt={`Testimoni ${activeItem.customer}`}
-                className="mx-auto max-h-[68vh] w-auto rounded-2xl object-contain"
-              />
-            </div>
-
-            <div className="flex items-center justify-between border-t border-pink-border/60 bg-white px-4 py-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedIndex(
-                    (selectedIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded-full border border-pink-border px-3 py-1.5 text-xs font-semibold text-cocoa hover:bg-pink-soft hover:text-pink"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" />
-                Prev
-              </button>
-              <span className="text-xs font-medium text-cocoa-muted">
-                {selectedIndex + 1} / {TESTIMONIALS.length}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedIndex((selectedIndex + 1) % TESTIMONIALS.length)
-                }
-                className="inline-flex items-center gap-1 rounded-full border border-pink-border px-3 py-1.5 text-xs font-semibold text-cocoa hover:bg-pink-soft hover:text-pink"
-              >
-                Next
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ReviewLightbox
+        items={latestReviews}
+        selectedIndex={selectedIndex}
+        onSelect={setSelectedIndex}
+      />
     </section>
   );
 }
