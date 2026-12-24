@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '@/data/liyugoData';
 
 const navLinks = [
@@ -8,6 +8,15 @@ const navLinks = [
   { to: '/reviews', label: 'Review' },
   { to: '/rates', label: 'Kategori & Biaya' },
   { to: '/contact', label: 'Kontak & Warehouse' },
+];
+
+const homeSections = [
+  { to: '/#layanan', label: 'Layanan' },
+  { to: '/#tentang', label: 'Tentang' },
+  { to: '/#cara-order', label: 'Cara Order' },
+  { to: '/#pengiriman', label: 'Pengiriman' },
+  { to: '/#testimoni', label: 'Testimoni' },
+  { to: '/#warehouse', label: 'Warehouse' },
 ];
 
 export function Navbar() {
@@ -37,22 +46,55 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-pink-soft text-pink'
-                    : 'text-cocoa-muted hover:bg-white/80 hover:text-cocoa'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {navLinks.map((item) =>
+            item.to === '/' ? (
+              <div key={item.to} className="group relative">
+                <NavLink
+                  to={item.to}
+                  end
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-pink-soft text-pink'
+                        : 'text-cocoa-muted hover:bg-white/80 hover:text-cocoa'
+                    }`
+                  }
+                >
+                  {item.label}
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                </NavLink>
+
+                {/* Hover Dropdown Sub-Nav */}
+                <div className="pointer-events-none absolute top-full left-0 pt-2 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                  <div className="flex w-48 flex-col gap-1 rounded-2xl border border-pink-border bg-white p-2 shadow-lg">
+                    {homeSections.map((sec) => (
+                      <Link
+                        key={sec.to}
+                        to={sec.to}
+                        className="rounded-xl px-3 py-2 text-xs font-semibold text-cocoa-muted transition-colors hover:bg-pink-soft hover:text-pink"
+                      >
+                        {sec.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-pink-soft text-pink'
+                      : 'text-cocoa-muted hover:bg-white/80 hover:text-cocoa'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            )
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -83,21 +125,36 @@ export function Navbar() {
         <div className="border-t border-pink-border/60 bg-cream-soft px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-2">
             {navLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-pink-soft text-pink'
-                      : 'text-cocoa hover:bg-white'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
+              <div key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `block rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-pink-soft text-pink'
+                        : 'text-cocoa hover:bg-white'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+                {item.to === '/' && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5 px-2 pb-1">
+                    {homeSections.map((sec) => (
+                      <Link
+                        key={sec.to}
+                        to={sec.to}
+                        onClick={() => setMobileOpen(false)}
+                        className="rounded-full border border-pink-border/70 bg-white px-3 py-1 text-xs font-semibold text-cocoa-muted hover:border-pink hover:text-pink"
+                      >
+                        {sec.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <a
               href={waUrl}

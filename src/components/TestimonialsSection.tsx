@@ -11,7 +11,7 @@ export function TestimonialsSection() {
   const latestReviews = useMemo(() => allReviews.slice(0, 8), [allReviews]);
 
   return (
-    <section id="testimoni" className="scroll-mt-32 bg-white/70 py-14 sm:py-20">
+    <section id="testimoni" className="scroll-mt-20 bg-white/70 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-soft px-4 py-1 text-xs font-bold tracking-wide text-pink uppercase">
