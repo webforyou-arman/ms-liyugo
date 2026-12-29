@@ -17,6 +17,12 @@ export const BRAND = {
     fullText:
       'Up: Ms.Liyu (nama kakak)\nJalan Jati 1 RT002 / 012 No.40A\nKel. Cengkareng Timur, Kec. Cengkareng\nJakarta Barat 11730\n(Samping Masjid Almaarij / samping rumah KETUA RT002)',
   },
+  socials: {
+    instagram: { label: '@ms.liyu', url: 'https://www.instagram.com/ms.liyu/' },
+    threads: { label: '@ms.liyu', url: 'https://www.threads.com/@ms.liyu' },
+    tiktokMain: { label: '@ms.liyugo', url: 'https://www.tiktok.com/@ms.liyugo' },
+    tiktokAlt: { label: '@ms.liyu005', url: 'https://www.tiktok.com/@ms.liyu005' },
+  },
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

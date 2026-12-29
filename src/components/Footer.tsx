@@ -26,6 +26,40 @@ export function Footer() {
               Layanan jastip, checkout marketplace, warehouse Jakarta, repacking, dan
               pengiriman internasional berbasis di Jakarta, Indonesia sejak {BRAND.since}.
             </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+              <a
+                href={BRAND.socials.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-pink-border bg-cream-soft px-3 py-1 text-cocoa hover:border-pink hover:text-pink"
+              >
+                IG {BRAND.socials.instagram.label}
+              </a>
+              <a
+                href={BRAND.socials.threads.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-pink-border bg-cream-soft px-3 py-1 text-cocoa hover:border-pink hover:text-pink"
+              >
+                Threads {BRAND.socials.threads.label}
+              </a>
+              <a
+                href={BRAND.socials.tiktokMain.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-pink-border bg-cream-soft px-3 py-1 text-cocoa hover:border-pink hover:text-pink"
+              >
+                TikTok {BRAND.socials.tiktokMain.label}
+              </a>
+              <a
+                href={BRAND.socials.tiktokAlt.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-pink-border bg-cream-soft px-3 py-1 text-cocoa hover:border-pink hover:text-pink"
+              >
+                TikTok {BRAND.socials.tiktokAlt.label}
+              </a>
+            </div>
           </div>
 
           {/* Navigation */}
